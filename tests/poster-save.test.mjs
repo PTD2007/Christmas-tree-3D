@@ -110,7 +110,7 @@ test('mobile browsers without file sharing fall back to long-press album instruc
   });
 
   assert.equal(res.outcome, 'long-press');
-  assert.match(res.message, /长按/);
+  assert.match(res.message, /nhấn giữ/i);
   assert.equal(appended.length, 0);
 });
 

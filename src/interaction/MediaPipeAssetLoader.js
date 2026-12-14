@@ -82,7 +82,7 @@ async function readResponseBytes(response, { expectedBytes = 0, onChunk } = {}) 
 
 async function fetchAsset(url, { fetchFn, timeoutMs = 25_000, expectedBytes = 0, minBytes = 1, onChunk }) {
   if (typeof fetchFn !== 'function') {
-    throw new Error('当前环境不支持网络请求');
+    throw new Error('Môi trường hiện tại không hỗ trợ yêu cầu mạng');
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(new Error('Request timeout')), timeoutMs);
@@ -92,11 +92,11 @@ async function fetchAsset(url, { fetchFn, timeoutMs = 25_000, expectedBytes = 0,
     const contentType = (response?.headers?.get?.('content-type') || '').toLowerCase();
     if (!response?.ok || contentType.includes('text/html')) {
       response?.body?.cancel?.().catch?.(() => {});
-      throw new Error(`无效资源响应 (${response?.status || 0}): ${url}`);
+      throw new Error(`Phản hồi tài nguyên không hợp lệ (${response?.status || 0}): ${url}`);
     }
     const bytes = await readResponseBytes(response, { expectedBytes, onChunk });
     if (bytes.byteLength < minBytes) {
-      throw new Error(`模型文件大小异常 (${bytes.byteLength})`);
+      throw new Error(`Kích thước tệp mô hình bất thường (${bytes.byteLength})`);
     }
     return bytes;
   } finally {

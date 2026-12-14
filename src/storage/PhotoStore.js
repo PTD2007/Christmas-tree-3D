@@ -9,10 +9,10 @@ const DB_VERSION = 1;
 export function normalizeImageFile(file, { maxSide = 1024, quality = 0.88, maxBytes = Infinity } = {}) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('读取图片文件失败'));
+    reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh'));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error('图片解码失败'));
+      img.onerror = () => reject(new Error('Không thể giải mã ảnh'));
       img.onload = () => {
         const scale = Math.min(1, maxSide / Math.max(img.width, img.height, 1));
         let w = Math.max(1, Math.round(img.width * scale));
@@ -21,7 +21,7 @@ export function normalizeImageFile(file, { maxSide = 1024, quality = 0.88, maxBy
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d', { colorSpace: 'srgb' }) || canvas.getContext('2d');
         if (!ctx) {
-          reject(new Error('无法创建图片画布'));
+          reject(new Error('Không thể tạo khung ảnh'));
           return;
         }
         while (true) {
@@ -38,7 +38,7 @@ export function normalizeImageFile(file, { maxSide = 1024, quality = 0.88, maxBy
             return;
           }
           if (Math.max(w, h) <= 64) {
-            reject(new Error('无法将照片压缩到分享大小'));
+            reject(new Error('Không thể nén ảnh theo kích thước chia sẻ'));
             return;
           }
           w = Math.max(1, Math.floor(w * 0.8));

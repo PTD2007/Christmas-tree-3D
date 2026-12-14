@@ -202,7 +202,7 @@ export class Controls {
   }
 
   _getBlessingChars(blessing = this.blessing) {
-    const text = [blessing?.to, ...(blessing?.lines || []), blessing?.sender, blessing?.fireworkText || '圣诞快乐']
+    const text = [blessing?.to, ...(blessing?.lines || []), blessing?.sender, blessing?.fireworkText || 'Giáng Sinh vui vẻ']
       .join('').replace(/\s+/g, '');
     return Array.from(new Set(text));
   }

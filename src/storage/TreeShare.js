@@ -21,7 +21,7 @@ function save(storage, name, value) {
   try {
     storage.setItem(name, JSON.stringify(value));
   } catch {
-    throw new Error('浏览器无法保存分享凭证，请允许使用本地存储后重试');
+    throw new Error('Trình duyệt không thể lưu thông tin chia sẻ. Hãy cho phép lưu trữ cục bộ rồi thử lại');
   }
 }
 
@@ -41,11 +41,11 @@ export async function requestTreeShare(input) {
       signal: controller.signal,
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || '分享服务暂时不可用，请稍后重试');
+    if (!response.ok) throw new Error(result.error || 'Dịch vụ chia sẻ tạm thời không khả dụng. Hãy thử lại sau');
     return result;
   } catch (error) {
-    if (controller.signal.aborted) throw new Error('分享请求超时，请重试');
-    if (error instanceof TypeError) throw new Error('无法连接分享服务，请检查网络后重试');
+    if (controller.signal.aborted) throw new Error('Yêu cầu chia sẻ đã hết thời gian. Hãy thử lại');
+    if (error instanceof TypeError) throw new Error('Không thể kết nối dịch vụ chia sẻ. Hãy kiểm tra mạng');
     throw error;
   } finally {
     clearTimeout(timer);
@@ -61,10 +61,10 @@ export function treeShareUrl(shareId, address = location.href) {
 }
 
 export async function readTreeShare(shareId, { request = requestTreeShare } = {}) {
-  if (!uuid.test(shareId)) throw new Error('分享链接无效，请扫描完整的二维码');
+  if (!uuid.test(shareId)) throw new Error('Liên kết chia sẻ không hợp lệ. Hãy quét toàn bộ mã QR');
   const { snapshot } = await request({ action: 'read', shareId });
   if (!Array.isArray(snapshot?.photos) || snapshot.photos.some((photo) => !photo.url)) {
-    throw new Error('这份分享的照片暂时无法读取');
+    throw new Error('Ảnh trong lượt chia sẻ này tạm thời không thể đọc');
   }
   return snapshot;
 }
@@ -84,12 +84,12 @@ export async function createTreeShare({ greeting, blessing, themeId, photos = []
   onProgress = () => {},
 } = {}) {
   if (!Array.isArray(photos) || photos.length > MAX_SHARE_PHOTOS) {
-    throw new Error(`最多选择 ${MAX_SHARE_PHOTOS} 张照片`);
+    throw new Error(`Chỉ được chọn tối đa ${MAX_SHARE_PHOTOS} ảnh`);
   }
   const manifest = { greeting, blessing, themeId, photos: [], files: [] };
   const images = new Map();
   for (const [index, url] of photos.entries()) {
-    onProgress('正在整理照片 ' + (index + 1) + ' / ' + photos.length + '…');
+    onProgress('Đang xử lý ảnh ' + (index + 1) + ' / ' + photos.length + '…');
     const dataUrl = await compress(url);
     const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), (char) => char.charCodeAt(0));
     const sha256 = await digest(bytes);
@@ -118,21 +118,21 @@ export async function createTreeShare({ greeting, blessing, themeId, photos = []
   const auth = { ...identity, ...draft };
 
   try {
-    onProgress('正在检查云端空间…');
+    onProgress('Đang kiểm tra dung lượng đám mây…');
     const { uploadedIds } = await request({ action: 'begin', ...auth, manifest });
     const uploaded = new Set(uploadedIds);
     for (const { file, dataUrl } of images.values()) {
       if (uploaded.has(file.fileId)) continue;
-      onProgress('正在上传照片 ' + (uploaded.size + 1) + ' / ' + images.size + '…');
+      onProgress('Đang tải ảnh lên ' + (uploaded.size + 1) + ' / ' + images.size + '…');
       await request({ action: 'upload', ...auth, fileId: file.fileId, dataUrl });
       uploaded.add(file.fileId);
     }
-    onProgress('正在发布圣诞树…');
+    onProgress('Đang đăng cây thông Noel…');
     const { shareId } = await request({ action: 'finish', ...auth });
     storage.removeItem(draftKey);
     return shareId;
   } catch (error) {
-    if (['上传会话已关闭', '此分享链接已失效，请重新分享'].includes(error.message)) {
+    if (['Phiên tải lên đã đóng', 'Liên kết chia sẻ này đã hết hạn. Hãy chia sẻ lại'].includes(error.message)) {
       storage.removeItem(draftKey);
     }
     throw error;

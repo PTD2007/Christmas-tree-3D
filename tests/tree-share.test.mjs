@@ -485,7 +485,7 @@ test('enforces maximum of 25 photos per share on client and server manifest', as
         throw new Error('should not call request');
       },
     }),
-    /25 张照片/
+    /25 ảnh/
   );
 });
 

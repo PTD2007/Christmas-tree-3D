@@ -692,7 +692,7 @@ export class Experience {
       pic.width = glCanvas.width;
       pic.height = glCanvas.height;
       const ctx = pic.getContext('2d');
-      if (!ctx) throw new Error('无法创建海报画布');
+      if (!ctx) throw new Error('Không thể tạo khung poster');
       ctx.drawImage(glCanvas, 0, 0);
       return pic;
     } finally {
@@ -719,7 +719,7 @@ export class Experience {
     pic.width = glCanvas.width;
     pic.height = glCanvas.height;
     const ctx = pic.getContext('2d');
-    if (!ctx) throw new Error('无法创建图片绘图环境');
+    if (!ctx) throw new Error('Không thể tạo môi trường vẽ ảnh');
 
     ctx.drawImage(glCanvas, 0, 0);
 
@@ -912,7 +912,7 @@ export class Experience {
     this._onContextLost = (e) => {
       e.preventDefault();
       this.active = false;
-      this.onError('图形上下文丢失，请刷新页面重新加载星河。');
+      this.onError('Ngữ cảnh đồ họa đã mất. Hãy tải lại trang để khởi động lại dải ngân hà.');
     };
     this.canvas.addEventListener('webglcontextlost', this._onContextLost);
 

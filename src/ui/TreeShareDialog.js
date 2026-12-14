@@ -17,26 +17,26 @@ function createUploadNoticeCard() {
   const head = element('div', '', 'tree-share-uploading-head');
   const spinner = element('span', '', 'tree-share-spinner');
   spinner.setAttribute('aria-hidden', 'true');
-  const progress = element('span', '正在准备上传…', 'tree-share-uploading-progress');
+  const progress = element('span', 'Đang chuẩn bị tải lên…', 'tree-share-uploading-progress');
   head.append(spinner, progress);
 
   const notice = element('section', '', 'tree-share-notice');
   notice.append(
-    element('strong', '开源说明与版权声明', 'tree-share-notice-title'),
-    element('p', '欢迎大家体验和使用本开源项目！如果喜欢这个项目，欢迎点一个 Star ⭐ 支持一下！'),
+    element('strong', 'Giới thiệu mã nguồn mở và bản quyền', 'tree-share-notice-title'),
+    element('p', 'Chào mừng bạn trải nghiệm và sử dụng dự án mã nguồn mở này! Nếu thích, hãy nhấp Star ⭐ để hỗ trợ!'),
   );
 
   const tutorial = element('p');
   tutorial.append(
-    '想查看项目演示效果和详细使用教程，欢迎关注我的抖音号：',
+    'Để xem bản demo và hướng dẫn chi tiết, hãy theo dõi tài khoản Douyin:',
     element('strong', 'Vvxxx1223', 'tree-share-notice-accent'),
-    '，抖音里有详细使用教程。',
+    '. Có hướng dẫn chi tiết trên Douyin.',
   );
 
   const copyright = element('p');
   copyright.append(
-    element('strong', '原创声明：', 'tree-share-notice-accent'),
-    '本项目代码与视觉/交互设计均为个人倾心打造。如需基于本项目进行二次创作、转载、视频展示或用于其他场景，请务必明确标注原创来源与作者信息（本 GitHub 仓库及抖音号 Vvxxx1223）；未经授权严禁抹除署名、倒卖或违规商用，侵权必究。',
+    element('strong', 'Tuyên bố bản quyền:', 'tree-share-notice-accent'),
+    'Mã nguồn, thiết kế hình ảnh và tương tác của dự án này là sản phẩm tự tạo. Khi tái sử dụng, chỉnh sửa, đăng video hoặc sử dụng cho mục đích khác, vui lòng ghi rõ nguồn gốc và tác giả (GitHub này cùng tài khoản Douyin Vvxxx1223). Không được xóa tên tác giả, bán lại hoặc thương mại hóa trái phép.',
   );
 
   notice.append(tutorial, copyright);
@@ -64,7 +64,7 @@ function saveSharerName(name) {
     if (name) localStorage.setItem(SHARER_NAME_KEY, name);
     else localStorage.removeItem(SHARER_NAME_KEY);
   } catch {
-    // 忽略本地存储异常
+    // Bỏ qua lỗi lưu trữ cục bộ
   }
 }
 
@@ -104,21 +104,21 @@ export function savePosterImage({
     if (canShareImageFile(file, nav)) {
       const sharePromise = nav.share({ files: [file] });
       return Promise.resolve(sharePromise).then(
-        () => ({ outcome: 'shared', message: '已调起系统保存，请在相册中查看海报照片。' }),
+        () => ({ outcome: 'shared', message: 'Đã mở cửa sổ lưu hệ thống. Hãy xem ảnh poster trong thư viện.' }),
         (err) =>
           err?.name === 'AbortError'
-            ? { outcome: 'cancelled', message: '已取消系统保存，也可直接长按上方海报选择「存储到照片」。' }
-            : { outcome: 'long-press', message: '当前浏览器不支持一键存相册，请直接长按上方海报选择「存储到照片 / 保存图片」。' }
+            ? { outcome: 'cancelled', message: 'Đã hủy lưu hệ thống. Bạn cũng có thể nhấn giữ poster và chọn “Lưu vào ảnh”.' }
+            : { outcome: 'long-press', message: 'Trình duyệt không hỗ trợ lưu trực tiếp. Hãy nhấn giữ poster rồi chọn “Lưu vào ảnh / Lưu hình”.' }
       );
     }
     return Promise.resolve({
       outcome: 'long-press',
-      message: '请直接长按上方海报照片，选择「保存到相册 / 存储到照片」。',
+      message: 'Hãy nhấn giữ ảnh poster ở trên, rồi chọn “Lưu vào album / Lưu vào ảnh”.',
     });
   }
 
   if (!blob) {
-    return Promise.resolve({ outcome: 'error', message: '海报导出失败，请右键海报保存' });
+    return Promise.resolve({ outcome: 'error', message: 'Không thể xuất poster. Hãy nhấp chuột phải để lưu.' });
   }
   const href = urlApi.createObjectURL(blob);
   const a = doc.createElement('a');
@@ -128,7 +128,7 @@ export function savePosterImage({
   a.click();
   a.remove();
   setTimeout(() => urlApi.revokeObjectURL(href), 15000);
-  return Promise.resolve({ outcome: 'downloaded', message: '海报已开始下载。' });
+  return Promise.resolve({ outcome: 'downloaded', message: 'Đang bắt đầu tải poster.' });
 }
 
 export class TreeShareDialog {
@@ -144,7 +144,7 @@ export class TreeShareDialog {
     });
     document.getElementById('btn-tree-share').addEventListener('click', () => this.selectPhotos());
     document.getElementById('btn-tree-share-manage').addEventListener('click', () => {
-      this.open('管理分享');
+      this.open('Quản lý chia sẻ');
       this.manage();
     });
   }
@@ -157,15 +157,15 @@ export class TreeShareDialog {
   }
 
   selectPhotos() {
-    this.open('分享圣诞树');
+    this.open('Chia sẻ cây thông');
     const tree = this.getTree();
-    const note = element('p', '当前主题、祝福语和选中的照片（可选）将一起生成分享海报。拿到链接或二维码的人都能查看。', 'photo-modal-tip');
+    const note = element('p', 'Chủ đề hiện tại, lời chúc và ảnh đã chọn (không bắt buộc) sẽ được tạo thành poster chia sẻ. Người có liên kết hoặc mã QR đều có thể xem.', 'photo-modal-tip');
     const sharerField = element('label', '', 'blessing-field');
-    sharerField.append(element('span', '分享者署名（选填，将印在海报上）'));
+    sharerField.append(element('span', 'Tên người chia sẻ (không bắt buộc, sẽ in trên poster)'));
     const sharerInput = element('input', '', 'blessing-input');
     sharerInput.type = 'text';
     sharerInput.maxLength = 24;
-    sharerInput.placeholder = '例如：你的名字 / 小星';
+    sharerInput.placeholder = 'Ví dụ: Tên bạn / Ngôi sao';
     sharerInput.value = loadSharerName();
     sharerField.append(sharerInput);
 
@@ -174,7 +174,7 @@ export class TreeShareDialog {
       const card = element('label', '', 'photo-thumb-card');
       const checkbox = element('input');
       checkbox.type = 'checkbox';
-      checkbox.setAttribute('aria-label', '选择第 ' + (index + 1) + ' 张照片');
+      checkbox.setAttribute('aria-label', 'Chọn ảnh thứ ' + (index + 1));
       checkbox.checked = index < MAX_SHARE_PHOTOS;
       const img = element('img');
       img.src = src;
@@ -186,7 +186,7 @@ export class TreeShareDialog {
     });
     const form = element('div', '', 'tree-share-form');
     const actions = element('div', '', 'photo-modal-actions');
-    const submit = button('上传并生成分享海报', async () => {
+    const submit = button('Tải lên và tạo poster chia sẻ', async () => {
       const photos = tree.photos.filter((_, index) => choices[index].checked);
       const sharerName = sharerInput.value.trim();
       saveSharerName(sharerName);
@@ -222,13 +222,13 @@ export class TreeShareDialog {
     const update = () => {
       const count = choices.filter((choice) => choice.checked).length;
       if (!tree.photos.length) {
-        this.status.textContent = '当前未上传照片 · 可直接分享圣诞树与冬日祝福';
+        this.status.textContent = 'Chưa tải ảnh · Có thể chia sẻ cây thông và lời chúc mùa đông';
       } else if (!count) {
-        this.status.textContent = '已选 0 张照片 · 将仅分享圣诞树与冬日祝福';
+        this.status.textContent = 'Đã chọn 0 ảnh · Chỉ chia sẻ cây thông và lời chúc mùa đông';
       } else {
-        this.status.textContent = '已选 ' + count + ' 张 · 每份最多 ' + MAX_SHARE_PHOTOS + ' 张';
+        this.status.textContent = 'Đã chọn ' + count + ' ảnh · Tối đa ' + MAX_SHARE_PHOTOS + ' ảnh mỗi lượt';
       }
-      submit.textContent = count > 0 ? '上传并生成分享海报' : '生成分享海报';
+      submit.textContent = count > 0 ? 'Tải lên và tạo poster chia sẻ' : 'Tạo poster chia sẻ';
       submit.disabled = count > MAX_SHARE_PHOTOS;
     };
     grid.addEventListener('change', update);
@@ -243,30 +243,30 @@ export class TreeShareDialog {
   }
 
   async showLink(shareId, meta = {}) {
-    this.open('圣诞树分享海报');
+    this.open('Poster chia sẻ cây thông');
     const url = treeShareUrl(shareId);
-    const note = element('p', '保存海报后发送到微信，好友扫码即可观赏圣诞树与照片。', 'photo-modal-tip');
+    const note = element('p', 'Lưu poster rồi gửi cho bạn bè. Họ quét mã QR để xem cây thông và ảnh.', 'photo-modal-tip');
     const field = element('input', '', 'blessing-input tree-share-link');
     field.readOnly = true;
     field.value = url;
-    field.setAttribute('aria-label', '分享链接');
+    field.setAttribute('aria-label', 'Liên kết chia sẻ');
     field.addEventListener('focus', () => field.select());
     const actions = element('div', '', 'photo-modal-actions');
-    const open = element('a', '打开分享', 'tool-btn');
+    const open = element('a', 'Mở liên kết', 'tool-btn');
     open.href = url;
     open.target = '_blank';
     open.rel = 'noopener';
-    actions.append(button('复制链接', async () => {
+    actions.append(button('Sao chép liên kết', async () => {
       try {
         await navigator.clipboard.writeText(url);
-        this.status.textContent = '链接已复制';
+        this.status.textContent = 'Đã sao chép liên kết';
       } catch {
         field.focus();
-        this.status.textContent = '请手动复制选中的链接';
+        this.status.textContent = 'Hãy sao chép thủ công liên kết đã chọn';
       }
     }), open);
     this.content.append(note, field, actions);
-    this.status.textContent = '正在合成分享海报…';
+    this.status.textContent = 'Đang tạo poster chia sẻ…';
     try {
       const tree = this.getTree();
       const canvas = await renderTreeSharePoster({
@@ -281,11 +281,11 @@ export class TreeShareDialog {
       const mobile = isMobileDevice();
       const mimeType = mobile ? 'image/jpeg' : 'image/png';
       const quality = mobile ? 0.95 : undefined;
-      const filename = mobile ? '星河圣诞树分享海报.jpg' : '星河圣诞树分享海报.png';
+      const filename = mobile ? 'Poster-cay-thong-ngan-ha.jpg' : 'Poster-cay-thong-ngan-ha.png';
 
       const image = element('img', '', 'tree-share-poster');
       image.src = canvas.toDataURL(mimeType, quality);
-      image.alt = '星河圣诞树分享海报';
+      image.alt = 'Poster chia sẻ cây thông ngân hà';
 
       const posterBlob = await canvasToBlob(canvas, mimeType, quality);
       const posterFile =
@@ -293,7 +293,7 @@ export class TreeShareDialog {
           ? new File([posterBlob], filename, { type: mimeType })
           : null;
       const mobileCanShare = mobile && canShareImageFile(posterFile);
-      const saveLabel = !mobile ? '保存海报' : mobileCanShare ? '保存到相册' : '长按海报存相册';
+      const saveLabel = !mobile ? 'Lưu poster' : mobileCanShare ? 'Lưu vào album' : 'Nhấn giữ poster để lưu';
 
       const saveBtn = button(saveLabel, async () => {
         const result = await savePosterImage({
@@ -312,33 +312,33 @@ export class TreeShareDialog {
       actions.prepend(saveBtn);
       if (mobile) {
         note.textContent = mobileCanShare
-          ? '点击「保存到相册」后在系统弹窗中选择「存储图像」，或长按海报保存为照片。'
-          : '请直接长按上方海报照片，选择「保存到相册 / 存储到照片」。';
+          ? 'Nhấp “Lưu vào album”, chọn “Lưu hình” trong cửa sổ hệ thống hoặc nhấn giữ poster.'
+          : 'Hãy nhấn giữ ảnh poster ở trên và chọn “Lưu vào album / Lưu vào ảnh”.';
         this.status.textContent = mobileCanShare
-          ? '海报照片已生成，点击「保存到相册」或长按图片即可存入相册。'
-          : '海报照片已生成，请长按上方图片保存到相册。';
+          ? 'Đã tạo poster. Nhấp “Lưu vào album” hoặc nhấn giữ ảnh để lưu.'
+          : 'Đã tạo poster. Hãy nhấn giữ ảnh ở trên để lưu vào album.';
       } else {
-        this.status.textContent = '分享海报已生成，保存后发给好友扫码即可观赏。';
+        this.status.textContent = 'Đã tạo poster. Lưu lại rồi gửi cho bạn bè quét mã.';
       }
     } catch {
-      this.status.textContent = '海报生成失败，仍可复制下方链接分享。';
+      this.status.textContent = 'Không thể tạo poster. Bạn vẫn có thể sao chép liên kết bên dưới.';
     }
   }
 
   async manage() {
     const identity = treeShareIdentity();
     if (!identity) {
-      this.status.textContent = '此浏览器还没有可管理的分享。';
+      this.status.textContent = 'Trình duyệt này chưa có lượt chia sẻ nào để quản lý.';
       return;
     }
-    this.status.textContent = '正在读取分享记录…';
+    this.status.textContent = 'Đang đọc lịch sử chia sẻ…';
     this.closeButton.disabled = true;
     try {
       const result = await requestTreeShare({ action: 'list', ...identity });
       const list = element('div', '', 'tree-share-history');
       const actions = element('div', '', 'photo-modal-actions');
       const update = async (action, shareId) => {
-        if (action === 'revoke' && !window.confirm('撤销这份分享或草稿？原二维码将失效。')) return;
+        if (action === 'revoke' && !window.confirm('Thu hồi lượt chia sẻ hoặc bản nháp này? Mã QR cũ sẽ không còn hiệu lực.')) return;
         [...list.querySelectorAll('button'), ...actions.querySelectorAll('button')]
           .forEach((node) => { node.disabled = true; });
         this.closeButton.disabled = true;
@@ -358,25 +358,25 @@ export class TreeShareDialog {
         const rowActions = element('div', '', 'photo-modal-actions');
         const published = share.kind === 'published';
         row.append(element('strong', share.greeting), element('p',
-          (published ? '已发布' : '上传草稿') + ' · ' + share.photoCount + ' 张 · ' +
+          (published ? 'Đã đăng' : 'Bản nháp tải lên') + ' · ' + share.photoCount + ' ảnh · ' +
           new Date(share.updatedAt).toLocaleString(), 'photo-modal-tip'));
         if (published) {
-          rowActions.append(button('查看海报', () => this.showLink(share.shareId, {
+          rowActions.append(button('Xem poster', () => this.showLink(share.shareId, {
             greeting: share.greeting,
             themeId: share.themeId,
             photoCount: share.photoCount,
           })));
         }
-        rowActions.append(button(published ? '撤销分享' : '删除草稿',
+        rowActions.append(button(published ? 'Thu hồi chia sẻ' : 'Xóa bản nháp',
           () => update('revoke', share.shareId)));
         row.append(rowActions);
         list.append(row);
       }
       if (result.cleanupPending) {
-        actions.append(button('重试清理', () => update('retry-cleanup')));
+        actions.append(button('Thử dọn dẹp lại', () => update('retry-cleanup')));
       }
       this.content.replaceChildren(list, actions);
-      this.status.textContent = result.shares.length ? '' : '此浏览器没有可管理的分享。';
+      this.status.textContent = result.shares.length ? '' : 'Trình duyệt này không có lượt chia sẻ nào để quản lý.';
     } catch (error) {
       this.status.textContent = error.message;
     } finally {

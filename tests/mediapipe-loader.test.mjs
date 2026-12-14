@@ -67,7 +67,7 @@ test('rejects 404, text/html fallback responses, and undersized payloads', async
         url: './mediapipe/missing.bin',
         minBytes: 4,
       }),
-    /无效资源响应 \(404\)/
+    /Phản hồi tài nguyên không hợp lệ \(404\)/
   );
 
   const loaderHtml = createMediaPipeAssetLoader({
@@ -85,7 +85,7 @@ test('rejects 404, text/html fallback responses, and undersized payloads', async
         url: './mediapipe/html.bin',
         minBytes: 4,
       }),
-    /无效资源响应 \(200\)/
+    /Phản hồi tài nguyên không hợp lệ \(200\)/
   );
 
   const loaderSmall = createMediaPipeAssetLoader({
@@ -99,7 +99,7 @@ test('rejects 404, text/html fallback responses, and undersized payloads', async
         url: './mediapipe/tiny.bin',
         minBytes: 16,
       }),
-    /模型文件大小异常 \(2\)/
+    /Kích thước tệp mô hình bất thường \(2\)/
   );
 });
 

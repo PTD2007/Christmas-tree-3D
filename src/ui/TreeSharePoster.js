@@ -31,7 +31,7 @@ export async function renderTreeSharePoster({
   photoCount = 0,
   shareUrl,
 }) {
-  if (!shareUrl) throw new Error('缺少分享链接，无法生成海报二维码');
+  if (!shareUrl) throw new Error('Thiếu liên kết chia sẻ, không thể tạo mã QR poster');
   if (document.fonts?.ready) {
     await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2000))]).catch(() => {});
   }
@@ -48,7 +48,7 @@ export async function renderTreeSharePoster({
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d', { colorSpace: 'srgb' }) || canvas.getContext('2d');
-  if (!ctx) throw new Error('无法创建海报画布');
+  if (!ctx) throw new Error('Không thể tạo khung poster');
 
   // 1. 深空背景与主题光晕
   const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -171,12 +171,12 @@ export async function renderTreeSharePoster({
   ctx.textAlign = 'left';
   ctx.fillStyle = accent;
   ctx.font = 'bold 42px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
-  ctx.fillText('微信扫码', 396, 1152);
+  ctx.fillText('Quét mã QR', 396, 1152);
 
   ctx.fillStyle = '#fff6ee';
   ctx.font = '600 32px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText(
-    cleanSharer ? `查收「${cleanSharer}」的圣诞树` : '点亮专属星河圣诞树',
+    cleanSharer ? `Cây thông Noel của ${cleanSharer}` : 'Cây thông Noel ngân hà riêng',
     396,
     1218,
     W - 456
@@ -185,7 +185,7 @@ export async function renderTreeSharePoster({
   ctx.fillStyle = 'rgba(246, 232, 218, 0.78)';
   ctx.font = '24px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText(
-    photoCount > 0 ? '旋转赏树 · 星云看照片 · 读冬日祝福' : '旋转赏树 · 赏星河粒子 · 读冬日祝福',
+    photoCount > 0 ? 'Xoay xem cây · Xem ảnh trong tinh vân · Đọc lời chúc' : 'Xoay xem cây · Ngắm hạt ngân hà · Đọc lời chúc',
     396,
     1276,
     W - 456
@@ -194,7 +194,7 @@ export async function renderTreeSharePoster({
   ctx.fillStyle = 'rgba(246, 232, 218, 0.56)';
   ctx.font = '21px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText(
-    photoCount > 0 ? `${theme.name} · 共 ${photoCount} 张星河照片` : `${theme.name} · 专属星河祝福`,
+    photoCount > 0 ? `${theme.name} · ${photoCount} ảnh ngân hà` : `${theme.name} · Lời chúc ngân hà riêng`,
     396,
     1324,
     W - 456
