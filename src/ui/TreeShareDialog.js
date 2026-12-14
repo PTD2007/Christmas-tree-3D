@@ -28,15 +28,15 @@ function createUploadNoticeCard() {
 
   const tutorial = element('p');
   tutorial.append(
-    'Để xem bản demo và hướng dẫn chi tiết, hãy theo dõi tài khoản Douyin:',
+    '',
     element('strong', 'Vvxxx1223', 'tree-share-notice-accent'),
-    '. Có hướng dẫn chi tiết trên Douyin.',
+    '. Có hướng dẫn chi tiết',
   );
 
   const copyright = element('p');
   copyright.append(
     element('strong', 'Tuyên bố bản quyền:', 'tree-share-notice-accent'),
-    'Mã nguồn, thiết kế hình ảnh và tương tác của dự án này là sản phẩm tự tạo. Khi tái sử dụng, chỉnh sửa, đăng video hoặc sử dụng cho mục đích khác, vui lòng ghi rõ nguồn gốc và tác giả (GitHub này cùng tài khoản Douyin Vvxxx1223). Không được xóa tên tác giả, bán lại hoặc thương mại hóa trái phép.',
+    'Mã nguồn, thiết kế hình ảnh và tương tác của dự án này là sản phẩm tự tạo. Khi tái sử dụng, chỉnh sửa, đăng video hoặc sử dụng cho mục đích khác, vui lòng ghi rõ nguồn gốc và tác giả (GitHub này). Không được xóa tên tác giả, bán lại hoặc thương mại hóa trái phép.',
   );
 
   notice.append(tutorial, copyright);
