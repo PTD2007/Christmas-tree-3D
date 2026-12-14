@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050308" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Galaxy Christmas Tree · Cây thông Noel bằng hạt ánh sáng</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" />
+  </noscript>
+</head>
+<body class="intro-pending">
+  <canvas id="scene" aria-label="Vùng tương tác 3D cây thông Noel bằng hạt ánh sáng" tabindex="0"></canvas>
+
+  <h1
+    id="greeting"
+    class="greeting"
+    title="Nhấp để sửa lời chúc (Enter để xác nhận)"
+    aria-label="Lời chúc Giáng Sinh, nhấp để chỉnh sửa"
+  >Merry Christmas</h1>
+
+  <div class="toolbar" role="toolbar" aria-label="Thanh điều khiển cây thông Noel">
+    <button id="btn-rotate" class="tool-btn icon-btn" title="Tạm dừng/tiếp tục xoay (Space)" aria-label="Tạm dừng xoay tự động">❚❚</button>
+    <button id="btn-replay" class="tool-btn icon-btn" title="Phát lại hoạt ảnh mở đầu (I)" aria-label="Phát lại hoạt ảnh mở đầu">✦</button>
+    <button id="btn-mode" class="tool-btn" title="Chuyển cây thông và tinh vân (X)" aria-label="Chuyển chế độ hình cây hoặc tinh vân">
+      <span id="mode-label">Tinh vân rải ra</span>
+    </button>
+    <button id="btn-photo-fireworks" class="tool-btn" type="button" aria-pressed="false">Trình diễn pháo hoa</button>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div id="theme-group" class="theme-group" role="group" aria-label="Chuyển chủ đề màu"></div>
+
+    <div class="divider mobile-break" aria-hidden="true"></div>
+
+    <label class="quality-wrap" for="select-quality">
+      <span class="quality-title">Chất lượng</span>
+      <select id="select-quality" aria-label="Chất lượng hiển thị">
+        <option value="low">Mượt mà</option>
+        <option value="medium" selected>Tiêu chuẩn</option>
+        <option value="high">Chi tiết</option>
+      </select>
+    </label>
+
+    <button id="btn-cam" class="tool-btn cam-btn" title="Bật tương tác cử chỉ bằng camera" aria-label="Bật hoặc tắt điều khiển cử chỉ">
+      <span class="cam-dot" aria-hidden="true"></span>
+      <span>Cử chỉ</span>
+    </button>
+    <button id="btn-photos" class="tool-btn" title="Quản lý ảnh treo tương tác (G)" aria-label="Quản lý ảnh treo">
+      <span>Ảnh</span>
+      <span id="photo-badge" class="photo-badge hidden">0</span>
+    </button>
+    <button id="btn-blessing" class="tool-btn" title="Sửa lời chúc sau màn mở đầu" aria-label="Sửa lời chúc">Lời chúc</button>
+    <a id="make-own-tree" class="tool-btn hidden">Tạo cây thông của tôi</a>
+
+    <button id="btn-reset" class="tool-btn" title="Đặt lại góc nhìn (R)" aria-label="Đặt lại góc nhìn camera">Đặt lại</button>
+    <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>Xoay ngang</button>
+    <button id="btn-full" class="tool-btn" type="button" title="Chuyển toàn màn hình (F)" aria-label="Chuyển toàn màn hình">Toàn màn hình</button>
+    <button id="btn-music-next" class="tool-btn" type="button" title="Chuyển bài nhạc Giáng Sinh tích hợp (N)" aria-label="Chuyển bài Giáng Sinh tiếp theo">Đổi bài</button>
+    <button id="btn-toolbar-hide" class="tool-btn" title="Ẩn thanh điều khiển (H)" aria-label="Thu gọn cài đặt">Thu gọn</button>
+    <div id="status" class="status">Đang thắp sáng dải ngân hà…</div>
+  </div>
+  <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="Mở cài đặt (H)" aria-label="Mở cài đặt">
+    <svg class="toolbar-restore-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="toolbar-restore-label">Cài đặt</span>
+  </button>
+  <button id="btn-landscape" class="landscape-toggle" type="button" hidden>Xoay ngang</button>
+  <button id="btn-sound" class="sound-toggle pending" type="button" title="Nhạc mặc định đang bật, nhấp để bắt đầu phát (M)" aria-label="Nhạc mặc định đang bật, nhấp để bắt đầu phát" aria-pressed="true">
+    <svg class="sound-icon sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+    </svg>
+    <svg class="sound-icon sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+      <path d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <div id="intro-poetry" class="intro-poetry hidden" aria-hidden="true">
+    <div id="poetry-letter" class="poetry-letter" title="Nhấp để sửa lời chúc">
+      <div id="poetry-to" class="poetry-to"></div>
+      <div id="poetry-lines" class="poetry-lines"></div>
+    </div>
+  </div>
+
+  <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
+
+  <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
+    <div class="cam-hud-header">
+      <span class="cam-hud-title">Tương tác cử chỉ</span>
+      <div class="cam-hud-actions">
+        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="Thu gọn hoặc mở khung hình camera" aria-label="Thu gọn khung hình camera">Thu gọn</button>
+        <button id="btn-cam-close" class="cam-close" title="Tắt camera" aria-label="Tắt camera">×</button>
+      </div>
+    </div>
+    <div class="cam-preview-wrap">
+      <video id="webcam-video" playsinline muted></video>
+      <canvas id="webcam-canvas" width="208" height="156"></canvas>
+    </div>
+    <div id="gesture-badge" class="gesture-badge">Đang chuẩn bị…</div>
+    <div id="cam-progress" class="cam-progress hidden" aria-hidden="true">
+      <div id="cam-progress-bar" class="cam-progress-bar"></div>
+    </div>
+    <div id="cam-error" class="cam-error hidden"></div>
+    <div class="gesture-legend">
+      <span>✊ Kết thành cây</span>
+      <span>🖐 Tinh vân</span>
+      <span>🤏 Kéo ảnh/ánh sao</span>
+      <span>👋 Xoay/phóng to, thu nhỏ</span>
+      <span class="gesture-fireworks">
+        3 → 2 → 1 · Trình diễn pháo hoa<br>
+        <svg width="90" height="24" viewBox="0 0 90 24" role="img" aria-label="Dùng một bàn tay đưa ngón trỏ, ngón giữa và ngón áp út lên, rồi lần lượt thu ngón áp út và ngón giữa">
+          <defs>
+            <g id="fireworks-hand-palm">
+              <path fill="#e8bf70" d="M4 11.5c-1.4.1-2.5 1.2-2.5 2.7 0 .8.3 1.5.8 2.1l3.1 3.6c1.3 1.5 2.6 2.1 4.8 2.1h3.6c3.7 0 6.2-2.7 6.2-6.2V13c0-1.5-1.1-2.6-2.6-2.6H7.6c-1 0-1.8.6-2.2 1.4-.4-.2-.9-.3-1.4-.3Z"/>
+              <path fill="none" stroke="#946529" stroke-linecap="round" d="M5.4 11.8 8 14.4c.6.6 1.6.8 2.4.5l1.8-.7"/>
+            </g>
+            <path id="fireworks-hand-index" d="M7 12 6.4 5.5"/>
+            <path id="fireworks-hand-middle" d="M11 12V3.5"/>
+          </defs>
+          <g fill="none" stroke="#e8bf70" stroke-width="3.2" stroke-linecap="round">
+            <use href="#fireworks-hand-index"/>
+            <use href="#fireworks-hand-middle"/>
+            <path d="M15 12l.6-6.5"/>
+            <use href="#fireworks-hand-index" x="34"/>
+            <use href="#fireworks-hand-middle" x="34"/>
+            <use href="#fireworks-hand-index" x="68"/>
+          </g>
+          <use href="#fireworks-hand-palm"/>
+          <use href="#fireworks-hand-palm" x="34"/>
+          <use href="#fireworks-hand-palm" x="68"/>
+          <path d="M24 12h7m-3-3 3 3-3 3m30-3h7m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </aside>
+
+  <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="photo-modal-title">Ảnh treo trong dải ngân hà</strong>
+        <button id="btn-photo-close" class="cam-close" aria-label="Đóng phần quản lý ảnh">×</button>
+      </div>
+      <div id="photo-edit-actions" class="photo-modal-actions">
+        <button id="btn-photo-upload" class="tool-btn active">Tải ảnh lên</button>
+        <button id="btn-photo-clear" class="tool-btn">Xóa hết</button>
+        <button id="btn-tree-share" class="tool-btn">Chia sẻ cây thông</button>
+        <button id="btn-tree-share-manage" class="tool-btn">Quản lý chia sẻ</button>
+      </div>
+      <p id="photo-modal-status" class="photo-modal-tip hidden" role="status"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+      <p class="photo-modal-tip">Mở bàn tay hoặc chuyển sang “Tinh vân rải ra” để xem ảnh. Cụp hai ngón để phóng lớn, buông ra để đặt lại. Có thể nhấp ảnh để mở, rồi nhấp lại vùng hiển thị để quay về.</p>
+    </div>
+  </div>
+
+  <dialog id="tree-share-dialog" class="tree-share-dialog" aria-labelledby="tree-share-title">
+    <div class="photo-modal-header">
+      <strong id="tree-share-title">Chia sẻ cây thông</strong>
+      <form method="dialog">
+        <button id="tree-share-close" class="cam-close" aria-label="Đóng cửa sổ chia sẻ">×</button>
+      </form>
+    </div>
+    <div id="tree-share-content"></div>
+    <p id="tree-share-status" class="photo-modal-tip" role="status"></p>
+  </dialog>
+
+  <div id="blessing-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="blessing-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="blessing-modal-title">Sửa lời chúc mùa đông</strong>
+        <button id="btn-blessing-close" class="cam-close" aria-label="Đóng phần sửa lời chúc">×</button>
+      </div>
+      <label class="blessing-field">
+        <span>Lời xưng hô / tiêu đề</span>
+        <input id="input-blessing-to" class="blessing-input" type="text" maxlength="40" placeholder="Ví dụ: Gửi: Người thân yêu" />
+      </label>
+      <label class="blessing-field">
+        <span>Nội dung lời chúc (mỗi dòng một câu)</span>
+        <textarea id="input-blessing-body" class="blessing-textarea" rows="6" placeholder="Nhập một câu chúc ở mỗi dòng…"></textarea>
+      </label>
+      <div class="blessing-firework-fields">
+        <label class="blessing-field">
+          <span>Tên người gửi (không bắt buộc)</span>
+          <input id="input-blessing-sender" class="blessing-input" type="text" maxlength="16" placeholder="Ví dụ: Tuyết" />
+        </label>
+        <label class="blessing-field">
+          <span>Chữ trên pháo hoa</span>
+          <input id="input-blessing-firework" class="blessing-input" type="text" maxlength="24" placeholder="Giáng Sinh vui vẻ" />
+        </label>
+      </div>
+      <div class="photo-modal-actions">
+        <button id="btn-blessing-save" class="tool-btn active">Lưu và xem trước</button>
+        <button id="btn-blessing-reset" class="tool-btn">Khôi phục mặc định</button>
+        <button id="btn-blessing-cancel" class="tool-btn">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">Kéo để xoay · Cuộn để thu phóng · Nhấp để rải sao/ảnh · G lấy ảnh · Space tạm dừng · X tinh vân</div>
+  <div class="brand-mark" aria-hidden="true">✧ Galaxy Christmas Tree ✧</div>
+
+  <canvas id="blessing-finale" class="blessing-finale" role="img" hidden></canvas>
+
+  <div id="webgl-error" class="error-overlay hidden">
+    <strong id="webgl-error-title">Không thể khởi động cảnh 3D dải ngân hà</strong>
+    <p id="webgl-error-text">Hãy dùng Chrome, Edge, Safari hoặc Firefox phiên bản mới hỗ trợ WebGL2 và bật tăng tốc phần cứng.</p>
+    <div id="share-fallback" class="hidden"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
