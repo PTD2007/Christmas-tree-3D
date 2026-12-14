@@ -29,7 +29,7 @@ function createUploadNoticeCard() {
   const tutorial = element('p');
   tutorial.append(
     '',
-    element('strong', 'Vvxxx1223', 'tree-share-notice-accent'),
+    element('strong', 'PTD', 'tree-share-notice-accent'),
     '. Có hướng dẫn chi tiết',
   );
 
